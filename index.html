@@ -912,7 +912,7 @@
               </button>
 
               <div id="form-feedback" class="hidden p-4 rounded-xl bg-green-50 border border-green-200 text-green-800 text-xs sm:text-sm text-center font-bold">
-                ✓ ¡Mensaje recibido! Nos comunicaremos contigo a la brevedad posible.
+                ✓ ¡Listo! Se abrió WhatsApp con tu mensaje. Si no se abrió, escríbenos al 498-115 2637.
               </div>
 
             </form>
@@ -1050,6 +1050,16 @@
 
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      const f = contactForm;
+      const texto = [
+        'Hola Compubyte, deseo contactarlos desde su sitio web.',
+        `Nombre: ${f.nombre.value}`,
+        `Teléfono/WhatsApp: ${f.telefono.value}`,
+        `Correo: ${f.correo.value}`,
+        `Servicio: ${f.servicio.selectedOptions[0].text}`,
+        `Detalle: ${f.mensaje.value}`
+      ].join('\n');
+      window.open(`https://wa.me/524981152637?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
       formFeedback.classList.remove('hidden');
       contactForm.reset();
       setTimeout(() => {
